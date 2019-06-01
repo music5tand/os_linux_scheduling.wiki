@@ -19,3 +19,6 @@
 task의 priority는 실행순서 뿐만 아니라 할당받는 zpu-time, 즉 task의 time-quantum 을 결정하는 기준이 된다. 부여된 priority가 높으면 높을수록 더 많은 cpu-time을 할당받고 반대의 경우 낮은 cpu-time을 받게 되는데 이로 인해 real-time task는 다른 task들보다 항상 더 많은 시간을 할당받는 결과가 나오게 된다.
 
 ## 문제점
+
+
+
