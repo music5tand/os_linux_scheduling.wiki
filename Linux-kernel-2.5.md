@@ -12,6 +12,10 @@
 
 ### Priority
 
-2.5 버전의 스케줄러는 real-time task과 default task에 서로 다른 priority 할당방식을 채택하고있다. real-time의 경우 이미 우선순위가 정해져 있는 정적우선순위 방식, 그 외의 task는 동적할당 방식을 사용한다. 동적 우선순위를 할당받을때 task의 priority는 그의 interactivity에 따라 결정된다. 즉 task의 sleep time 길면 길수록 더 높은 우선순위를 받게 되는 것이다. 또한 task의 priority는 실행순서 뿐만 아니라 할당받는 time quantum도 결정하는 기준이 된다. 부여된 priority가 높으면 높을수록 더 많은 cpu-time을 할당받고 반대의 경우 낮은 cpu-time을 받게 되는데 이로 인해 real-time task는 다른 task들보다 항상 더 많은 시간을 할당받는 결과가 나오게 된다.
+2.5 버전의 스케줄러는 real-time task과 default task에 서로 다른 priority 할당방식을 채택하고있다. real-time의 경우 이미 우선순위가 정해져 있는 정적우선순위 방식, 그 외의 task는 동적할당 방식을 사용한다. 동적 우선순위를 할당받을때 task의 priority는 그의 interactivity에 따라 결정된다. 즉 task의 sleep time 길면 길수록 더 높은 우선순위를 받게 되는 것이다.
+
+### Time quantum 
+
+task의 priority는 실행순서 뿐만 아니라 할당받는 zpu-time, 즉 task의 time-quantum 을 결정하는 기준이 된다. 부여된 priority가 높으면 높을수록 더 많은 cpu-time을 할당받고 반대의 경우 낮은 cpu-time을 받게 되는데 이로 인해 real-time task는 다른 task들보다 항상 더 많은 시간을 할당받는 결과가 나오게 된다.
 
 ## 문제점
