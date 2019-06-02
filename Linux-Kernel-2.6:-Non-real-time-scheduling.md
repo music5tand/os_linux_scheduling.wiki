@@ -1,4 +1,4 @@
-### ## 2.4 버전과의 차이
+### 2.4 버전과의 차이
 LINUX 2.6은 선점형(preemption points in the kernel)이라는 특징을 갖게 되었다. 그러나 완전한 RTOS 성능을 갖는 것은 아니다. POSIX 표준을 사용하여 좀 더 향상된 thread, signal, timer 기능을 지원하는 것 또한 특징이다. 또한, 스케줄러의 알고리즘을 단순화해 스케줄링 성능을 향상시켰다. 이전 버전의 경우 다음에 수행할 프로세스를 결정하는 스케줄러의 동작이 복잡했다
 
 ### non-real-time scheduling
