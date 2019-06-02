@@ -62,7 +62,7 @@ process의 batch 스타일 실행
   * 우선순위가 매우 낮다.(nice 값이 +19보다 낮다.)
 
 
-프로세스 스케줄링 정책과 우선순위 수정
+프로세스 스케줄링 정책과 우선순위 수정<br>
 procpri/sched_set.c
 ~~~
 #include <sched.h>
@@ -98,6 +98,73 @@ int main(int argc, char *argv[]){
     exit(EXIT_SUCCESS);
 }
 ~~~
+함수 해설
+~~~
+#include <sched.h>
+int sched_setscheduler(pid_t pid, int policy, const struct sched_param *param);
+~~~
+성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴<br>
+sched_setscheduler() 호출이 성공하면 pid에 명시된 프로세스를 해당 우선순위 레벨 큐의 마지막으로 이동
+
+<br><br>
+~~~
+#include <sched.h>
+int sched_setparam(pid_t pid, const struct sched_param *param);
+~~~
+성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴<br>
+sched_setparam() 호출이 성공하면 pid에 명시된 프로세스를 해당 우선순위 레벨 큐의 마지막으로 이동
+
+
+프로세스 스케줄링 정책과 우선순위 추출<br>
+procpri/sched_view.c
+~~~
+#include <sched.h>
+#include "tipi_hdr.h"
+int main(int argc, char *argv[]){
+    int j, pol;
+    struct sched_param sp;
+
+    for(j = 1; j < argc; j++){
+        pol = sched_getscheduler(getLong(argv[j], 0, "pid"));
+        if(pol == -1)
+            errExit("sched_getscheduler");
+        if(sched_getparam(getLong(argv[j], 0, "pid"), &sp) == -1)
+            errExit("sched_getparam");
+        printf("%s: %-5s %2d\n", argv[j],
+                (pol == SCHED_OTHER) ? "OTHER" :
+                (pol == SCHED_RR) ? "RR" :
+                (pol == SCHED_FIFO) ? "FIFO" :
+#ifdef SCHED_BATCH      /* 리눅스 고유 */
+                (pol == SCHED_BATCH) ? "BATCH" :
+#endif
+#ifdef SCHED_IDLE       /* 리눅스 고유 */
+                (pol == SCHED_IDLE) ? "IDLE" :
+#endif
+                "???", sp.sched_priority);
+    }
+    exit(EXIT_SUCCESS);
+}
+~~~
+함수해설
+~~~
+#include <sched.h>
+int sched_getscheduler(pid_t, pid);
+~~~
+스케줄링 정책을 리턴한다. 에러가 발생하면 -1을 리턴한다.
+~~~
+#include <sched.h>
+int sched_getparam(pid_t pid, struct sched_param *param);
+~~~
+성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
+
+<br><br>
+CPU 소유권 포기
+~~~
+#include <sched.h>
+int sched_yield(void);
+~~~
+성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
+
 
 #### For real-time scheduling
 POSIX 표준에 정의된 real-time mechanism을 따른다.<br>
