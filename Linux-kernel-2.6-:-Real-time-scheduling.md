@@ -178,4 +178,8 @@ Linux의 real-time scheduling은 soft real-time scheduling이다.
 
 
 
-###### 출처 : operating system concept, https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/index.html#D
+###### 출처 : Operating System Concepts - Abraham Silberschatz, 
+https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/index.html#D ,
+https://ko.wikipedia.org/wiki/%EC%8B%A4%EC%8B%9C%EA%B0%84_%EC%BB%B4%ED%93%A8%ED%8C%85 ,
+https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%9A%B4%EB%93%9C_%EB%A1%9C%EB%B9%88_%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81 ,
+기초 리눅스 API vol.1 - 마이클 커리크스
