@@ -103,13 +103,13 @@ int main(int argc, char *argv[]){
 #include <sched.h>
 int sched_setscheduler(pid_t pid, int policy, const struct sched_param *param);
 ~~~
-성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴<br>
+> 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴<br>
 sched_setscheduler() 호출이 성공하면 pid에 명시된 프로세스를 해당 우선순위 레벨 큐의 마지막으로 이동
 ~~~
 #include <sched.h>
 int sched_setparam(pid_t pid, const struct sched_param *param);
 ~~~
-성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴<br>
+> 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴<br>
 sched_setparam() 호출이 성공하면 pid에 명시된 프로세스를 해당 우선순위 레벨 큐의 마지막으로 이동
 
 
@@ -148,20 +148,19 @@ int main(int argc, char *argv[]){
 #include <sched.h>
 int sched_getscheduler(pid_t, pid);
 ~~~
-스케줄링 정책을 리턴한다. 에러가 발생하면 -1을 리턴한다.
+> 스케줄링 정책을 리턴한다. 에러가 발생하면 -1을 리턴한다.
 ~~~
 #include <sched.h>
 int sched_getparam(pid_t pid, struct sched_param *param);
 ~~~
-성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
+> 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
 
 <strong>CPU 소유권 포기</strong>
 ~~~
 #include <sched.h>
 int sched_yield(void);
 ~~~
-성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
-
+> 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
 
 #### For real-time scheduling
 POSIX 표준에 정의된 real-time mechanism을 따른다.<br>
