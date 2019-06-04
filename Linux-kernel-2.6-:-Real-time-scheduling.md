@@ -161,6 +161,8 @@ int sched_getparam(pid_t pid, struct sched_param *param);
 int sched_yield(void);
 ~~~
 > 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.
+커널에 재스케줄링을 요구하여 호출프로세스는 가장 뒤로 옮겨진다.
+한 번의 조건 테스트로 기다리는 조건이 만족하지 않을 때, 다른 프로세스에 스케줄을 양보함
 
 #### For real-time scheduling
 POSIX 표준에 정의된 real-time mechanism을 따른다.<br>
