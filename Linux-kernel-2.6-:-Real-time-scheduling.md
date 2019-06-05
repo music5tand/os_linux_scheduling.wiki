@@ -52,7 +52,6 @@ process의 batch 스타일 실행
   * CFS(Completely Fair Schedule)
   * 자주 깨어나는 태스크를 덜 자주 스케줄링 되로록 유도한다.
   * SCHED_OTHER와 유사하다.
-  * ~For computing-intensive tasks (??)~
   * time slice는 길고, process는 Round Robin으로 실행된다.
   * 우선순위가 가장 낮은 태스크를 일괄(batch)처리한다.(nice = +19)
 - SCHED_IDLE <br>
@@ -111,14 +110,14 @@ int sched_setscheduler(pid_t pid, int policy, const struct sched_param *param);
 ~~~
 
 > 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.<br>
-sched_setscheduler() 호출이 성공하면 pid에 명시된 프로세스를 해당 우선순위 레벨 큐의 마지막으로 이동한다.<br>
+sched_setscheduler() 호출이 성공하면 pid에 명시된 프로세스를 해당 우선순위 레벨 큐의 마지막으로 이동한다.
 param 인자 구조체는 다음과 같다.
 ~~~
 struct sched_param{
     int sched_priority /*스케줄링 우선순위*/
 };
 ~~~
-sched_priority : SCHED_RR, SCHED_FIFO 정책의 경우, sched_get_priority_min()과 sched_get_priority_max()가 가리키는 범위의 값이어야 한다.
+> sched_priority : SCHED_RR, SCHED_FIFO 정책의 경우, sched_get_priority_min()과 sched_get_priority_max()가 가리키는 범위의 값이어야 한다.
 ~~~
 #include <sched.h>
 int sched_setparam(pid_t pid, const struct sched_param *param);
@@ -157,8 +156,8 @@ int main(int argc, char *argv[]){
 }
 ~~~
 함수해설
+##### 아래 두 함수의 시스템 호출은 프로세스의 스케줄링 정책과 우선순위를 추출한다.
 ~~~
-* 아래 두 함수의 시스템 호출은 프로세스의 스케줄링 정책과 우선순위를 추출한다.
 #include <sched.h>
 int sched_getscheduler(pid_t, pid);
 ~~~
@@ -176,7 +175,7 @@ int sched_yield(void);
 ~~~
 > 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.<br>커널에 재스케줄링을 요구하여 호출프로세스는 가장 뒤로 옮겨진다.<br>한 번의 조건 테스트로 기다리는 조건이 만족하지 않을 때, 다른 프로세스에 스케줄을 양보한다.
 
-#### For real-time scheduling
+### For real-time scheduling
 [kernel/sched_rt.c (version2.6.32)](https://elixir.bootlin.com/linux/v2.6.32/source/kernel/sched_rt.c)에 구현되어 있다.<br>
 POSIX 표준에 정의된 real-time mechanism을 따른다.<br>
 Linux의 real-time scheduling은 soft real-time scheduling이다.
