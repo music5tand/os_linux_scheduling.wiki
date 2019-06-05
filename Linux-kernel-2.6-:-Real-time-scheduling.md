@@ -177,6 +177,10 @@ Linux의 real-time scheduling은 soft real-time scheduling이다.
 ![hackbench](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/3.png)
 
 
+### 요약
+
+
+
 
 
 ###### 출처
