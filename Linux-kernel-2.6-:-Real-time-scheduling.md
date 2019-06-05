@@ -173,14 +173,17 @@ Linux의 real-time scheduling은 soft real-time scheduling이다.
 1. <strong>FCFS Scheduling (First Come First Served, 선입 선처리)</strong> <br>
 준비 queue에 먼저 도착한 프로세스에게 먼저 CPU를 할당해주며, CPU를 할당받은 프로세스는 스스로 CPU를 반납할 때까지 CPU를 독점하는 비선점(nonpreemptive)방식이다. 이는 평균 응답시간이 길어진다는 단점이 있어서 대화식 시스템(interactive system)에 적합하지 않다.
 2. <strong> Round-Robin Scheduling</strong> <br>
-시분할 시스템(time-sharing system)을 위해 설계된 선점형(preemptive) 스케줄링으로, 프로세스들 사이에 우선순위를 두지 않고 순서대로 시간단위(time quantum)로 CPU를 할당하는 방식이다. 타임 슬라이스(time slice)가 다 소진되었을 때 스케줄링 queue의 맨 마지막으로 삽입되어 같은 우선순위의 모든 다른 프로세서의 스케줄링 이후에 CPU를 받게 하는 스케줄링이다. 문맥 전환(context switch)의 오버헤드(overhead)가 큰 반면, 응답시간이 짧아진다는 장점이 있다. ~우선순위가 같을 때 실행~
-~![hackbench](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/3.png)~
+시분할 시스템(time-sharing system)을 위해 설계된 선점형(preemptive) 스케줄링으로, 프로세스들 사이에 우선순위를 두지 않고 순서대로 시간단위(time quantum)로 CPU를 할당하는 방식이다. 타임 슬라이스(time slice)가 다 소진되었을 때 스케줄링 queue의 맨 마지막으로 삽입되어 같은 우선순위의 모든 다른 프로세서의 스케줄링 이후에 CPU를 받게 하는 스케줄링이다. 문맥 전환(context switch)의 오버헤드(overhead)가 큰 반면, 응답시간이 짧아진다는 장점이 있다. ~우선순위가 같을 때 실행~<br>
+#### 2.4와 2.6의 실행시간 비교
+1 CPU
+![CPU1](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/2.png)<br>
+2 CPU
+![CPU2](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/3.png)
 
-
+---------
 ### 요약
-
-
-
+linux kernel version 2.6 real-time scheduling
+* 2.6의 스케줄링 정책에는 real-time scheduling을 위한 SCHED_FIFO,SCHED_RR와 CFS(Completely Fair Scheduling) non real-time scheduling을 위한 SCHED_OTHER, SCHED_BATCH, SCHED_IDLE이 있다. 2.4와는 달리 SCHED_OTHER와 유사한 SCHED_BATCH, SCHED_IDLE이 추가되었다.
 
 
 ###### 출처
