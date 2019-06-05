@@ -8,9 +8,10 @@ Linux Scheduling
 ![linux2.6](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/fig1.jpg)
 <br>linux scheduler
 - 실행큐(Run queue) <br>
-각 프로세서(CPU)에 대해 실행큐가 생성된다. 이는 kernel/sched.c에 struct _runqueue에 정의되어 있다. 각각의 실행큐는 주어진 프로세서에서 실행가능한 프로세스 목록을 포함한다. sched.c, notsched.h에 정의되어있는 Thestruct_runqueue는 스케줄러의 내부 데이터 구조를 추상화한다.
+![runqueue](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/6.png)
+각 프로세서(CPU)에 대해 실행큐가 생성된다. 이는 kernel/sched.c에 struct _runqueue에 정의되어 있다. 각각의 실행큐는 주어진 프로세서에서 실행가능한 프로세스 목록을 포함한다. {sched.c, notsched.h에 정의되어있는 Thestruct_runqueue는 스케줄러의 내부 데이터 구조를 추상화한다.} 실행큐의 100번째 우선순위까지는 real-time tasks를 위해 예약되어 있으며 마지막 40개는 user tasks에 사용된다. (MAX_RT_PRIO = 100, MAX_PRIO = 140) 활성 실행큐(active runqueue)라 불리는 CPU의 실행큐 이외에도 만료된 큐(expired runqueue)가 있다. active runqueue의 태스크가 모든 time slice를 사용하면 만료된 큐(expired queue)로 이동한다.
 - 스케줄 클래스(Schedule Class) <br>
-스케줄러 모듈의 확장가능한 계층구조이다. 이 모듈은 스케줄링 정책 세부사항을 캡슐화하고, 핵심코드 없이 스케줄러 코어에서 호출된다. 스케줄링 클래스는thesched_class 구조체를 통해 구현되며, 흥미로운 이벤트가 발생할 때마다 호출되어야하는 함수에 대한 후크를 포함한다. 태스크 struct task_struct 및 sched_class를 통해 스케줄 정책을 참조한다
+스케줄러 모듈의 확장가능한 계층구조이다. 이 모듈은 스케줄링 정책 세부사항을 캡슐화하고, 핵심코드 없이 스케줄러 코어에서 호출된다. 스케줄링 클래스는 thesched_class 구조체를 통해 구현되며, 흥미로운 이벤트가 발생할 때마다 호출되어야하는 함수에 대한 후크를 포함한다. 태스크 struct task_struct 및 sched_class를 통해 스케줄 정책을 참조한다
 - 로드 밸런서(Load balancer) <br>
 SMP 환경에서 각 CPU에는 고유한 한 실행큐가 있다. 이러한 큐는 수시로 불균형을 일으킬 수 있다. 빈 태스크가 있는 실행큐는 관련 CPU를 유휴 상태로 만든다. 이는 SMP 시스템을 최대한 활용하지 못하는데, 이 때 load balancer가 이 문제를 해결한다. Load balancer는 시스템이 스케줄링 작업을 요구할 때마다 호출되며, 실행큐의 균형이 맞지 않으면 load balancer는 가장 빈번한 프로세서에서 유휴 프로세서로 유휴 태스크를 끌어내려고 시도한다.
 
@@ -25,7 +26,7 @@ SMP 환경에서 각 CPU에는 고유한 한 실행큐가 있다. 이러한 큐�
   * 각 작업에 nice값이 할당된다.
   * PRIO(priority) = MAX_RT_PRIO + nice + 20
   * time slice가 할당된다.
-  * 같은 PRIO(priority)의 작업은 Round Robin으로 수행한다.
+  * 같은 우선순위 PRIO(priority)는 Round Robin으로 수행한다.
   * 우선순위(priority)와 공정성(fairness)를 보장한다.
   * 일반적 사용자 프로세스에 적용된다.
   * I/O bound process
@@ -51,8 +52,8 @@ process의 batch 스타일 실행
   * CFS(Completely Fair Schedule)
   * 자주 깨어나는 태스크를 덜 자주 스케줄링 되로록 유도한다.
   * SCHED_OTHER와 유사하다.
-  * __For computing-intensive tasks (??)
-  * time slice는 길고, process는 round robin으로 실행된다.
+  * __{For computing-intensive tasks (??)}
+  * time slice는 길고, process는 Round Robin으로 실행된다.
   * 우선순위가 가장 낮은 태스크를 일괄(batch)처리한다.(nice = +19)
 - SCHED_IDLE <br>
 우선순위가 낮은 백그라운드 작업을 실행
@@ -163,6 +164,7 @@ int sched_yield(void);
 > 성공하면 0을 리턴하고, 에러가 발생하면 -1을 리턴한다.<br>커널에 재스케줄링을 요구하여 호출프로세스는 가장 뒤로 옮겨진다.<br>한 번의 조건 테스트로 기다리는 조건이 만족하지 않을 때, 다른 프로세스에 스케줄을 양보한다.
 
 #### For real-time scheduling
+[kernel/sched_rt.c (version2.6.32)](https://elixir.bootlin.com/linux/v2.6.32/source/kernel/sched_rt.c)에 구현되어 있다.<br>
 POSIX 표준에 정의된 real-time mechanism을 따른다.<br>
 Linux의 real-time scheduling은 soft real-time scheduling이다.
 * soft real-time scheduling <br>
