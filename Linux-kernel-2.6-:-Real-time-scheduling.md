@@ -7,18 +7,18 @@ Linux Scheduling
 ### Linux kernel 2.6
 ![linux2.6](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/fig1.jpg)
 <br>linux scheduler
-- 실행큐(running queue) <br>
+- 실행큐(Running queue) <br>
 각 프로세서(CPU)에 대해 실행큐가 생성된다. 이는 kernel/sched.c에 struct _runqueue에 정의되어 있다. 각각의 실행큐는 주어진 프로세서에서 실행가능한 프로세스 목록을 포함한다. sched.c, notsched.h에 정의되어있는 Thestruct_runqueue는 스케줄러의 내부 데이터 구조를 추상화한다.
-- Schedule Class <br>
-스케줄러 모듈의 확장가능한 계층구조이다. 이 모듈은 스케줄링 정책 세부사항을 캡슐화하고 핵심코드없이 스케줄러 코어에서 호출된다. 스케줄링 클래스는thesched_class 구조체를 통해 구현되며 흥미로운 이벤트가 발생할 때마다 호출되어야하는 함수에 대한 후크를 포함한다. 태스크 struct task_struct 및 sched_class를 통해 스케줄 정책을 참조한다.
-- Load balancer <br>
+- 스케줄 클래스(Schedule Class) <br>
+스케줄러 모듈의 확장가능한 계층구조이다. 이 모듈은 스케줄링 정책 세부사항을 캡슐화하고, 핵심코드 없이 스케줄러 코어에서 호출된다. 스케줄링 클래스는thesched_class 구조체를 통해 구현되며, 흥미로운 이벤트가 발생할 때마다 호출되어야하는 함수에 대한 후크를 포함한다. 태스크 struct task_struct 및 sched_class를 통해 스케줄 정책을 참조한다
+- 로드 밸런서(Load balancer) <br>
 SMP 환경에서 각 CPU에는 고유한 한 실행큐가 있다. 이러한 큐는 수시로 불균형을 일으킬 수 있다. 빈 태스크가 있는 실행큐는 관련 CPU를 유휴 상태로 만든다. 이는 SMP 시스템을 최대한 활용하지 못하는데, 이 때 load balancer가 이 문제를 해결한다. Load balancer는 시스템이 스케줄링 작업을 요구할 때마다 호출되며, 실행큐의 균형이 맞지 않으면 load balancer는 가장 빈번한 프로세서에서 유휴 프로세서로 유휴 태스크를 끌어내려고 시도한다.
 
 2.6.32에는 두가지 클래스가 구현되어 있다.
 1. CFS(Completely Fair Schedule) class (for non real-time) <br>
 2. RT(Real Time) schedule class (for real-time) <br>
 
-#### linux kernel 2.6 Scheduler Policies
+#### linux kernel 2.6 스케줄링 정책
 - SCHED_NORMAL(SCHED_OTHER) <br>
 일반적인 작업을 위한 전통적인 time sharing process다.
   * CFS(Completely Fair Schedule)
