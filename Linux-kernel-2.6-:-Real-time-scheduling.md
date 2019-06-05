@@ -9,7 +9,7 @@ Linux Scheduling
 <br>linux scheduler
 - 실행큐(Run queue) <br>
 ![runqueue](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/6.png)<br>
-각 프로세서(CPU)에 대해 실행큐가 생성된다. 이는 kernel/sched.c에 struct _runqueue에 정의되어 있다. 각각의 실행큐는 주어진 프로세서에서 실행가능한 프로세스 목록을 포함한다. {sched.c, notsched.h에 정의되어있는 Thestruct_runqueue는 스케줄러의 내부 데이터 구조를 추상화한다.} 실행큐의 100번째 우선순위까지는 real-time tasks를 위해 예약되어 있으며 마지막 40개는 user tasks에 사용된다. (MAX_RT_PRIO = 100, MAX_PRIO = 140) 활성 실행큐(active runqueue)라 불리는 CPU의 실행큐 이외에도 만료된 큐(expired runqueue)가 있다. active runqueue의 태스크가 모든 time slice를 사용하면 만료된 큐(expired queue)로 이동한다.
+각 프로세서(CPU)에 대해 실행큐가 생성된다. 이는 kernel/sched.c에 struct _runqueue에 정의되어 있다. 각각의 실행큐는 주어진 프로세서에서 실행가능한 프로세스 목록을 포함한다. ~sched.c, notsched.h에 정의되어있는 Thestruct_runqueue는 스케줄러의 내부 데이터 구조를 추상화한다.~ 실행큐의 100번째 우선순위까지는 real-time tasks를 위해 예약되어 있으며 마지막 40개는 user tasks에 사용된다. (MAX_RT_PRIO = 100, MAX_PRIO = 140) 활성 실행큐(active runqueue)라 불리는 CPU의 실행큐 이외에도 만료된 큐(expired runqueue)가 있다. active runqueue의 태스크가 모든 time slice를 사용하면 만료된 큐(expired queue)로 이동한다.
 - 스케줄 클래스(Schedule Class) <br>
 스케줄러 모듈의 확장가능한 계층구조이다. 이 모듈은 스케줄링 정책 세부사항을 캡슐화하고, 핵심코드 없이 스케줄러 코어에서 호출된다. 스케줄링 클래스는 thesched_class 구조체를 통해 구현되며, 흥미로운 이벤트가 발생할 때마다 호출되어야하는 함수에 대한 후크를 포함한다. 태스크 struct task_struct 및 sched_class를 통해 스케줄 정책을 참조한다
 - 로드 밸런서(Load balancer) <br>
@@ -52,7 +52,7 @@ process의 batch 스타일 실행
   * CFS(Completely Fair Schedule)
   * 자주 깨어나는 태스크를 덜 자주 스케줄링 되로록 유도한다.
   * SCHED_OTHER와 유사하다.
-  * __{For computing-intensive tasks (??)}
+  * ~For computing-intensive tasks (??)~
   * time slice는 길고, process는 Round Robin으로 실행된다.
   * 우선순위가 가장 낮은 태스크를 일괄(batch)처리한다.(nice = +19)
 - SCHED_IDLE <br>
@@ -173,8 +173,8 @@ Linux의 real-time scheduling은 soft real-time scheduling이다.
 1. <strong>FCFS Scheduling (First Come First Served, 선입 선처리)</strong> <br>
 준비 queue에 먼저 도착한 프로세스에게 먼저 CPU를 할당해주며, CPU를 할당받은 프로세스는 스스로 CPU를 반납할 때까지 CPU를 독점하는 비선점(nonpreemptive)방식이다. 이는 평균 응답시간이 길어진다는 단점이 있어서 대화식 시스템(interactive system)에 적합하지 않다.
 2. <strong> Round-Robin Scheduling</strong> <br>
-시분할 시스템(time-sharing system)을 위해 설계된 선점형(preemptive) 스케줄링으로, 프로세스들 사이에 우선순위를 두지 않고 순서대로 시간단위(time quantum)로 CPU를 할당하는 방식이다. 타임 슬라이스(time slice)가 다 소진되었을 때 스케줄링 queue의 맨 마지막으로 삽입되어 같은 우선순위의 모든 다른 프로세서의 스케줄링 이후에 CPU를 받게 하는 스케줄링이다. 문맥 전환(context switch)의 오버헤드(overhead)가 큰 반면, 응답시간이 짧아진다는 장점이 있다. {우선순위가 같을 때 실행}
-![hackbench](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/3.png)
+시분할 시스템(time-sharing system)을 위해 설계된 선점형(preemptive) 스케줄링으로, 프로세스들 사이에 우선순위를 두지 않고 순서대로 시간단위(time quantum)로 CPU를 할당하는 방식이다. 타임 슬라이스(time slice)가 다 소진되었을 때 스케줄링 queue의 맨 마지막으로 삽입되어 같은 우선순위의 모든 다른 프로세서의 스케줄링 이후에 CPU를 받게 하는 스케줄링이다. 문맥 전환(context switch)의 오버헤드(overhead)가 큰 반면, 응답시간이 짧아진다는 장점이 있다. ~우선순위가 같을 때 실행~
+~![hackbench](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/3.png)~
 
 
 ### 요약
