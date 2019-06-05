@@ -8,7 +8,7 @@ Linux Scheduling
 ![linux2.6](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/fig1.jpg)
 <br>linux scheduler
 - 실행큐(Run queue) <br>
-![runqueue](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/6.png)
+![runqueue](https://www.cs.montana.edu/~chandrima.sarkar/AdvancedOS/CSCI560_Proj_main/6.png)<br>
 각 프로세서(CPU)에 대해 실행큐가 생성된다. 이는 kernel/sched.c에 struct _runqueue에 정의되어 있다. 각각의 실행큐는 주어진 프로세서에서 실행가능한 프로세스 목록을 포함한다. {sched.c, notsched.h에 정의되어있는 Thestruct_runqueue는 스케줄러의 내부 데이터 구조를 추상화한다.} 실행큐의 100번째 우선순위까지는 real-time tasks를 위해 예약되어 있으며 마지막 40개는 user tasks에 사용된다. (MAX_RT_PRIO = 100, MAX_PRIO = 140) 활성 실행큐(active runqueue)라 불리는 CPU의 실행큐 이외에도 만료된 큐(expired runqueue)가 있다. active runqueue의 태스크가 모든 time slice를 사용하면 만료된 큐(expired queue)로 이동한다.
 - 스케줄 클래스(Schedule Class) <br>
 스케줄러 모듈의 확장가능한 계층구조이다. 이 모듈은 스케줄링 정책 세부사항을 캡슐화하고, 핵심코드 없이 스케줄러 코어에서 호출된다. 스케줄링 클래스는 thesched_class 구조체를 통해 구현되며, 흥미로운 이벤트가 발생할 때마다 호출되어야하는 함수에 대한 후크를 포함한다. 태스크 struct task_struct 및 sched_class를 통해 스케줄 정책을 참조한다
